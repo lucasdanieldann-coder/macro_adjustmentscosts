@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Full copyrighted source text extracted locally from the PDF
+/docs/book.txt
+
+# Dynare generated code and binary outputs
+/models/+model5_*/
+/models/model5_*/
+/models/*.log
+/models/*/Output/
+/models/*/checksum
+
+# Runtime logs
+/logs/
+
+# Octave/MATLAB temporary files
+*.asv
+*.m~
+*.mod~
