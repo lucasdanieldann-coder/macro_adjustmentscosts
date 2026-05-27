@@ -9,25 +9,18 @@ Há uma inconsistência no livro:
 - A Tabela 5.1 calibra `psi = 6.000`.
 - O código Dynare do apêndice usa `psi = 2.00`.
 
-Por isso foram geradas duas versões:
+Por isso foram geradas quatro versões:
 
-- `models/model5_psi2_book_appendix.mod`: reprodução literal do apêndice.
-- `models/model5_psi6_table_calibration.mod`: mesma estrutura, mas usando `psi = 6.00` da Tabela 5.1.
-
-## Comandos de reprodução
-
-```bash
-cd /Users/lucasdaniel/dynare_investment_adjustment/models
-octave --eval "addpath('/opt/homebrew/opt/dynare/lib/dynare/matlab'); dynare model5_psi2_book_appendix.mod"
-octave --eval "addpath('/opt/homebrew/opt/dynare/lib/dynare/matlab'); dynare model5_psi6_table_calibration.mod"
-octave export_dynare_results.m
-```
+- `psi = 0`: benchmark sem custo de ajustamento.
+- `psi = 2`: reprodução literal do apêndice.
+- `psi = 6`: calibração da Tabela 5.1.
+- `psi = 10`: cenário com custo alto.
 
 ## Resultados
 
-Os dois modelos resolvem o steady state e satisfazem as condições de Blanchard-Kahn.
+Os quatro modelos resolvem o steady state e satisfazem as condições de Blanchard-Kahn.
 
-Steady state comum às duas calibrações:
+Steady state comum às calibrações:
 
 | Variável | Valor |
 |---|---:|
@@ -41,21 +34,23 @@ Steady state comum às duas calibrações:
 | q | 1.000000 |
 | A | 1.000000 |
 
-Comparação das respostas ao choque de TFP:
+Tabela curta de sensibilidade:
 
-| Calibração | Resposta inicial de I | Pico de I | Período do pico de I | Resposta inicial de q | Pico de q |
-|---|---:|---:|---:|---:|---:|
-| psi = 2 | 0.001453 | 0.003456 | 6 | 0.006150 | 0.006150 |
-| psi = 6 | 0.000806 | 0.002641 | 8 | 0.007285 | 0.007285 |
+| psi | I resposta t=1 x100 | Pico de I x100 | Período do pico de I | q resposta t=1 x100 |
+|---:|---:|---:|---:|---:|
+| 0 | 0.645 | 0.645 | 1 | 0.000 |
+| 2 | 0.145 | 0.346 | 6 | 0.615 |
+| 6 | 0.081 | 0.264 | 8 | 0.729 |
+| 10 | 0.060 | 0.227 | 9 | 0.774 |
 
-Interpretação: maior custo de ajustamento (`psi = 6`) suaviza mais a resposta do investimento e desloca o pico para mais tarde. O `q` reage mais fortemente porque o capital instalado se torna relativamente mais valioso quando ajustar investimento é mais custoso.
+Interpretação: maior custo de ajustamento suaviza a resposta inicial do investimento e desloca seu pico para mais tarde. O `q` reage mais fortemente porque o capital instalado se torna relativamente mais valioso quando ajustar investimento é mais custoso.
 
 ## Saídas salvas
 
-- `data/model5_psi2_book_appendix/steady_state.csv`
-- `data/model5_psi2_book_appendix/irfs.csv`
-- `data/model5_psi2_book_appendix/irfs_all_variables.png`
-- `data/model5_psi6_table_calibration/steady_state.csv`
-- `data/model5_psi6_table_calibration/irfs.csv`
-- `data/model5_psi6_table_calibration/irfs_all_variables.png`
-- `data/comparison_summary.csv`
+- `data/all_scenarios_irfs.csv`
+- `data/sensitivity_table.csv`
+- `data/sensitivity_table_for_slides.csv`
+- `data/figures/comparison_irf_investment.png`
+- `data/figures/comparison_irf_core_variables.png`
+- `data/figures/comparison_irf_all_variables.png`
+- `docs/presentation_outline.md`

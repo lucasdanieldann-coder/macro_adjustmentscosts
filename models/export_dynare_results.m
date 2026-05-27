@@ -1,5 +1,10 @@
-models = {'model5_psi2_book_appendix', 'model5_psi6_table_calibration'};
-labels = {'model5_psi2_book_appendix', 'model5_psi6_table_calibration'};
+models = {
+  'model5_psi0_no_adjustment_cost',
+  'model5_psi2_book_appendix',
+  'model5_psi6_table_calibration',
+  'model5_psi10_high_adjustment_cost'
+};
+labels = models;
 
 for m = 1:length(models)
   model_name = models{m};
